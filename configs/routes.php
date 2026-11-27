@@ -49,6 +49,9 @@ $dispatcher = FastRoute\simpleDispatcher(function (
 	$r->addRoute('GET', '/lppromotion', function ($ROUTE_PARAMS) {
 		include 'pages/lppromotion.php';
 	});
+	$r->addRoute('GET', '/cppromotion', function ($ROUTE_PARAMS) {
+		include 'pages/cppromotion.php';
+	});
 	$r->addRoute('GET', '/service-detail', function ($ROUTE_PARAMS) {
 		include 'pages/service-detail.php';
 	});
