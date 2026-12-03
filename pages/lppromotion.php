@@ -8,7 +8,8 @@ function getWaLink($msg, $waBase) {
 }
 
 $waMockup = getWaLink("Hi Dopdev, I'd like a free homepage mockup. My business is: ", $waBase);
-$waSpot = getWaLink("Hi Dopdev, I want to claim one of the 5 spots. My business is: ", $waBase);
+$waLanding = getWaLink("Hi Dopdev, I'm interested in the S\$300 Landing Page. My business is: ", $waBase);
+$waBusiness = getWaLink("Hi Dopdev, I'm interested in the S\$600 Business Website. My business is: ", $waBase);
 $waRevamp = getWaLink("Hi Dopdev, I'd like a free review of my current website. My website is: ", $waBase);
 $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. My website is: ", $waBase);
 ?>
@@ -18,7 +19,7 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>DOPDEV | A Website That Gets Your Phone Ringing · Singapore Home Services</title>
-    <meta name="description" content="Fixed-price landing pages for Singapore home service businesses: aircon, cleaning, electrical, plumbing and renovation. WhatsApp enquiries built in. Ready in 10 days.">
+    <meta name="description" content="Fixed-price websites for Singapore home service businesses: aircon, cleaning, electrical, plumbing and renovation. Landing pages at S$300, business websites at S$600. WhatsApp enquiries built in.">
     <link rel="icon" type="image/webp" href="/logo/logo.webp">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -169,33 +170,6 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
             display: block;
         }
 
-        .brand-badge {
-            background: var(--secondary);
-            color: var(--tertiary);
-            padding: 0.2rem 0.5rem;
-            font-size: 0.7rem;
-            font-family: var(--font-mono);
-            border-radius: 4px;
-            letter-spacing: 0.08em;
-        }
-
-        .nav-links {
-            display: flex;
-            align-items: center;
-            gap: 2rem;
-            font-size: 0.9375rem;
-            font-weight: 500;
-        }
-
-        .nav-links a {
-            color: #4a504f;
-            transition: color 200ms ease;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary);
-        }
-
         /* Buttons */
         .btn-primary {
             display: inline-flex;
@@ -326,15 +300,15 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
             border-top: 1px solid var(--border-line);
             display: flex;
             flex-wrap: wrap;
-            gap: 1.5rem 2.5rem;
+            gap: 1.25rem 1rem;
         }
 
         .trust-item {
             display: flex;
             align-items: center;
-            gap: 0.65rem;
+            gap: 0.5rem;
             font-family: var(--font-mono);
-            font-size: 0.8125rem;
+            font-size: 0.72rem;
             color: var(--secondary);
             font-weight: 500;
         }
@@ -449,78 +423,86 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
             font-weight: 500;
         }
 
-        /* Offer Section (The Enquiry-Ready Landing Page) */
-        .offer-box {
-            border: 2px solid var(--secondary);
-            border-radius: var(--radius);
-            background: var(--tertiary);
-            position: relative;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-            overflow: hidden;
+        /* Plans Section */
+        .plan-grid {
+            align-items: stretch;
         }
 
-        .offer-header-banner {
+        .plan-card {
+            background: var(--tertiary);
+            border: 1px solid var(--border-line);
+            border-radius: var(--radius);
+            padding: clamp(1.75rem, 3vw, 2.25rem);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .plan-card.is-featured {
+            border: 2px solid var(--secondary);
+            box-shadow: 5px 5px 0 var(--secondary);
+        }
+
+        .plan-label {
+            display: inline-block;
+            align-self: flex-start;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 0.3rem 0.65rem;
+            border-radius: 4px;
+            background: var(--accent);
+            color: var(--secondary);
+            border: 1px solid var(--border-line);
+            margin-bottom: 1.1rem;
+        }
+
+        .plan-card.is-featured .plan-label {
             background: var(--secondary);
             color: var(--tertiary);
-            padding: 0.65rem 1.5rem;
-            font-family: var(--font-mono);
-            font-size: 0.8125rem;
-            letter-spacing: 0.08em;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
+            border-color: var(--secondary);
         }
 
-        .offer-body {
-            padding: clamp(2rem, 4vw, 3rem);
-        }
-
-        .price-badge-wrap {
-            display: flex;
-            align-items: baseline;
-            gap: 1rem;
+        .plan-name {
+            font-size: 1.5rem;
             margin-bottom: 0.5rem;
         }
 
-        .price-current {
+        .plan-price {
             font-family: var(--font-mono);
-            font-size: clamp(2.5rem, 4.5vw, 3.5rem);
+            font-size: clamp(2.5rem, 4.5vw, 3.25rem);
             font-weight: 700;
-            color: var(--secondary);
             letter-spacing: -0.04em;
+            line-height: 1;
         }
 
-        .price-old {
+        .plan-price-note {
             font-family: var(--font-mono);
-            font-size: 1.5rem;
-            color: var(--neutral);
-            text-decoration: line-through;
-        }
-
-        .price-sub {
-            font-family: var(--font-mono);
-            font-size: 0.875rem;
+            font-size: 0.85rem;
             color: #5d6665;
-            margin-bottom: 2.25rem;
+            margin-top: 0.55rem;
+            margin-bottom: 1.75rem;
         }
 
-        .feature-checklist {
+        .plan-features {
             list-style: none;
             display: grid;
             grid-template-columns: 1fr;
-            gap: 0.85rem;
-            margin-bottom: 2.25rem;
+            gap: 0.8rem;
+            margin-bottom: 1.75rem;
         }
 
-        .feature-checklist li {
+        .plan-features li {
             display: flex;
             align-items: flex-start;
-            gap: 0.75rem;
-            font-size: 0.9675rem;
+            gap: 0.7rem;
+            font-size: 0.95rem;
             color: #2b3030;
         }
 
-        .feature-checklist li svg {
+        .plan-features li svg {
             color: var(--primary);
             flex-shrink: 0;
             margin-top: 0.2rem;
@@ -532,136 +514,62 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
             border-radius: var(--radius);
             font-size: 0.875rem;
             color: #555e5d;
-            margin-bottom: 2rem;
+            margin-bottom: 1.75rem;
             border: 1px solid var(--border-line);
         }
 
-        /* Offer Highlight Cards (Side Cards Stacked) */
-        .highlight-cards-stack {
-            display: flex;
-            flex-direction: column;
-            border: 2px solid #1A1A1A;
+        .plan-cta {
+            margin-top: auto;
+        }
+
+        .plan-cta .btn-primary {
+            width: 100%;
+        }
+
+        .plan-extras {
+            margin-top: 1.5rem;
+            border: 1px solid var(--border-line);
             border-radius: var(--radius);
-            box-shadow: 4px 4px 0px #1A1A1A;
-            overflow: hidden;
-            background: #FAFAFA;
-            height: 100%;
+            background: var(--accent);
+            padding: clamp(1.5rem, 3vw, 2rem);
         }
 
-        .highlight-card {
-            background: #FAFAFA;
-            border: none;
-            border-radius: 0;
-            padding: 1.75rem;
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            flex: 1 1 50%;
-            gap: 1rem;
-            box-shadow: none;
-            transition: background-color 150ms ease;
-        }
-
-        .highlight-card + .highlight-card {
-            border-top: 2px solid #1A1A1A;
-        }
-
-        .highlight-card:hover {
-            background-color: #F4F4F4;
-        }
-
-        .highlight-card-header {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-
-        .highlight-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            font-family: var(--font-mono);
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            padding: 0.3rem 0.65rem;
-            border-radius: 4px;
-            background: #1A1A1A;
-            color: #FFFFFF;
-        }
-
-        .highlight-badge-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #10B981;
-        }
-
-        .highlight-card-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 6px;
-            background: #FFFFFF;
-            border: 1.5px solid #1A1A1A;
-            color: #1A1A1A;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .highlight-card-body {
-            display: flex;
-            flex-direction: column;
-            gap: 0.4rem;
-        }
-
-        .highlight-card-title {
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: #1A1A1A;
-            letter-spacing: -0.03em;
-            line-height: 1.15;
-        }
-
-        .highlight-card-callout {
+        .plan-extras h3 {
             font-size: 1.2rem;
-            font-weight: 700;
-            color: #111111;
-            line-height: 1.35;
+            margin-bottom: 1rem;
         }
 
-        .highlight-card-desc {
-            font-size: 1.025rem;
-            line-height: 1.55;
+        .plan-extras ul {
+            list-style: none;
+            display: grid;
+            gap: 0.7rem;
+        }
+
+        .plan-extras li {
+            font-size: 0.9375rem;
             color: #3d4342;
+            padding-left: 1.1rem;
+            position: relative;
         }
 
-        .highlight-card-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            padding-top: 0.75rem;
-            border-top: 1.5px dashed #D0D0D0;
+        .plan-extras li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.6em;
+            width: 6px;
+            height: 6px;
+            background: var(--secondary);
+            border-radius: 50%;
         }
 
-        .highlight-tag-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            font-size: 0.8rem;
-            font-weight: 700;
-            color: #111111;
-            background: #EAEAEA;
-            border: 1px solid #D5D5D5;
-            padding: 0.3rem 0.6rem;
-            border-radius: 4px;
-            font-family: var(--font-mono);
+        .plan-note {
+            margin-top: 1.25rem;
+            font-size: 0.875rem;
+            color: #6d7675;
         }
 
-        /* Revamp & Care Section */
+        /* After Launch Section */
         .service-card {
             background: var(--tertiary);
             border: 1px solid var(--border-line);
@@ -688,46 +596,40 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
             margin-bottom: 0.75rem;
         }
 
-        .care-table-wrapper {
-            width: 100%;
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            margin: 1.5rem 0;
-            border: 1px solid var(--border-line);
-            border-radius: var(--radius);
-        }
-
-        .care-table {
-            width: 100%;
-            min-width: 540px;
-            border-collapse: collapse;
-            font-size: 0.95rem;
-        }
-
-        .care-table th, .care-table td {
-            padding: 0.85rem 1rem;
-            text-align: left;
-            border-bottom: 1px solid var(--border-line);
-        }
-
-        .care-table th {
+        .service-price {
             font-family: var(--font-mono);
-            font-size: 0.8125rem;
-            text-transform: uppercase;
-            color: #636c6b;
-            background: var(--accent);
-        }
-
-        .care-table td:first-child {
-            font-weight: 600;
-            color: var(--secondary);
-        }
-
-        .care-table td:nth-child(2) {
-            font-family: var(--font-mono);
-            font-weight: 600;
+            font-size: 1.25rem;
+            font-weight: 700;
             color: var(--primary);
-            white-space: nowrap;
+            margin-bottom: 1.15rem;
+        }
+
+        .service-desc {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #4c5352;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-checklist {
+            list-style: none;
+            display: grid;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+
+        .service-checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 1rem;
+            color: #2b3030;
+        }
+
+        .service-checklist li svg {
+            color: var(--primary);
+            flex-shrink: 0;
+            margin-top: 0.2rem;
         }
 
         .services-note {
@@ -750,7 +652,7 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
             width: 100%;
             border-collapse: collapse;
             text-align: left;
-            min-width: 580px;
+            min-width: 540px;
         }
 
         .comparison-table th, .comparison-table td {
@@ -781,80 +683,6 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
             color: var(--tertiary);
             border-left: 2px solid var(--secondary);
             border-right: 2px solid var(--secondary);
-        }
-
-        /* Portfolio Section */
-        .portfolio-card {
-            border: 1px solid var(--border-line);
-            border-radius: var(--radius);
-            background: var(--tertiary);
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
-        }
-
-        .portfolio-card:hover {
-            transform: translateY(-2px);
-            border-color: var(--secondary);
-            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
-        }
-
-        .portfolio-thumb {
-            width: 100%;
-            height: 220px;
-            background-color: var(--accent);
-            overflow: hidden;
-            border-bottom: 1px solid var(--border-line);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .portfolio-thumb img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: top;
-            transition: transform 300ms ease;
-        }
-
-        .portfolio-card:hover .portfolio-thumb img {
-            transform: scale(1.02);
-        }
-
-        .portfolio-info {
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-            justify-content: space-between;
-        }
-
-        .portfolio-info h3 {
-            font-size: 1.25rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .portfolio-info p {
-            font-size: 0.9375rem;
-            color: #586160;
-            margin-bottom: 1.25rem;
-        }
-
-        .portfolio-link {
-            font-family: var(--font-mono);
-            font-size: 0.8125rem;
-            font-weight: 600;
-            color: var(--surface);
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            text-transform: uppercase;
-        }
-
-        .portfolio-link:hover {
-            color: var(--primary);
         }
 
         /* How it works */
@@ -1200,9 +1028,6 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
             .col-span-12, .col-span-8, .col-span-7, .col-span-6, .col-span-5, .col-span-4 {
                 grid-column: span 12 !important;
             }
-            .highlight-cards-stack {
-                height: auto;
-            }
             .nav-links {
                 display: none;
             }
@@ -1250,13 +1075,6 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
             <a href="/" class="nav-brand">
                 <img src="/logo/logodophitam.webp" alt="DOPDEV">
             </a>
-            <!-- <nav class="nav-links">
-                <a href="#offer">Offer</a>
-                <a href="#services">Revamp & Care</a>
-                <a href="#portfolio">Demos</a>
-                <a href="#how-it-works">Process</a>
-                <a href="#faq">Questions</a>
-            </nav> -->
             <a href="<?php echo htmlspecialchars($waMockup); ?>" target="_blank" rel="noopener noreferrer" class="btn-primary nav-btn-wa" style="padding: 9px 18px; font-size: 0.875rem;">
                 WhatsApp Us
             </a>
@@ -1271,13 +1089,13 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
                     <div class="col-span-7">
                         <div class="hero-badge">
                             <span class="hero-badge-dot"></span>
-                            <span>Launch offer: S$690 (usual S$990) · Only 5 spots this month</span>
+                            <span>Founding client pricing · First 5 clients only</span>
                         </div>
                         <h1 class="hero-title">
-                            A Website That Gets Your <span class="text-accent-red">Phone Ringing.</span> Ready in 10 Days.
+                            A Website That Gets Your <span class="text-accent-red">Phone Ringing.</span>
                         </h1>
                         <p class="hero-sub">
-                            Landing pages for Singapore home service businesses: aircon, cleaning, electrical, plumbing and renovation. Fixed price. WhatsApp enquiries built in. Pay the deposit only after you approve the design.
+                            Websites for Singapore home service businesses: aircon, cleaning, electrical, plumbing and renovation. Fixed price. WhatsApp enquiries built in. No payment until you approve the design.
                         </p>
                         <div class="hero-action-group">
                             <a href="<?php echo htmlspecialchars($waMockup); ?>" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size: 1.05rem; padding: 14px 26px;">
@@ -1304,23 +1122,23 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
                     <div class="col-span-5">
                         <div class="hero-card">
                             <div class="hero-card-header">
-                                <div class="mono" style="color: var(--neutral); margin-bottom: 0.25rem;">STANDARDS & SLA</div>
-                                <h3 style="color: var(--tertiary); font-size: 1.35rem;">Singapore Standard Spec</h3>
+                                <div class="mono" style="color: var(--neutral); margin-bottom: 0.25rem;">PLANS &amp; PRICING</div>
+                                <h3 style="color: var(--tertiary); font-size: 1.35rem;">Simple, fixed pricing.</h3>
                             </div>
                             <div class="hero-card-metric">
-                                <span class="mono" style="color: var(--neutral);">Turnaround</span>
-                                <div class="hero-card-metric-num">10 DAYS</div>
+                                <span class="mono" style="color: var(--neutral);">Landing Page</span>
+                                <div class="hero-card-metric-num">S$300</div>
                             </div>
                             <div class="hero-card-metric">
-                                <span class="mono" style="color: var(--neutral);">Fixed Rate Launch Offer</span>
-                                <div class="hero-card-metric-num" style="color: var(--tertiary);">S$690</div>
+                                <span class="mono" style="color: var(--neutral);">Business Website</span>
+                                <div class="hero-card-metric-num" style="color: var(--tertiary);">S$600</div>
                             </div>
                             <div class="hero-card-metric" style="margin-bottom: 0;">
                                 <span class="mono" style="color: var(--neutral);">Upfront Commitment</span>
                                 <div style="font-family: var(--font-mono); font-size: 1.25rem; font-weight: 600; color: #fff;">S$0 (Draft First)</div>
                             </div>
                             <div class="hero-card-footer">
-                                <span>VERIFIED SPEC 2026</span>
+                                <span>FIRST 5 CLIENTS</span>
                                 <span>SG HOME SERVICES</span>
                             </div>
                         </div>
@@ -1334,7 +1152,7 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
             <div class="container">
                 <div class="mono text-accent-red" style="margin-bottom: 0.5rem;">01 / MARKET REALITY</div>
                 <h2 class="section-title">
-                    When someone searches "aircon servicing near me," you have about 5 seconds.
+                    When someone searches for a service near them, you have about 5 seconds.
                 </h2>
                 <p class="problem-intro">
                     They open 3 websites, then call the one that:
@@ -1372,295 +1190,180 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
             </div>
         </section>
 
-        <!-- 4. Offer Section -->
-        <section id="offer" class="section-gap">
+        <!-- 4. Plans Section -->
+        <section id="plans" class="section-gap">
             <div class="container">
-                <div class="mono text-accent-red" style="margin-bottom: 0.5rem;">02 / THE SOLUTION</div>
-                <h2 class="section-title">The Enquiry-Ready Landing Page</h2>
+                <div class="mono text-accent-red" style="margin-bottom: 0.5rem;">02 / PLANS &amp; PRICING</div>
+                <h2 class="section-title">Simple, fixed pricing.</h2>
                 <p style="margin-top: 0.75rem; margin-bottom: 2.5rem;">
-                    One focused page built to turn visitors into WhatsApp messages, calls and quote requests.
+                    Pick the size that fits your business. The price you see is the price you pay.
                 </p>
 
-                <div class="grid-swiss-12">
-                    <div class="col-span-8">
-                        <div class="offer-box">
-                            <div class="offer-header-banner">
-                                <span>5 SPOTS ONLY</span>
-                                <span>10 DAYS READY</span>
-                            </div>
-                            <div class="offer-body">
-                                <div class="price-badge-wrap">
-                                    <div class="price-current">S$690</div>
-                                    <div class="price-old">S$990</div>
-                                </div>
-                                <div class="price-sub">One-time. No surprise add-ons.</div>
+                <div class="grid-swiss-12 plan-grid">
+                    <!-- Landing Page -->
+                    <div class="col-span-6 plan-card is-featured">
+                        <span class="plan-label">Founding client price</span>
+                        <h3 class="plan-name">Landing Page</h3>
+                        <div class="plan-price">S$300</div>
+                        <div class="plan-price-note">1 focused page. One-time. No surprise add-ons.</div>
 
-                                <ul class="feature-checklist">
-                                    <li>
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                        <span>Custom design for your business and brand</span>
-                                    </li>
-                                    <li>
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                        <span>Mobile-first layout</span>
-                                    </li>
-                                    <li>
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                        <span>Tap-to-WhatsApp and tap-to-call buttons</span>
-                                    </li>
-                                    <li>
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                        <span>Quote request form</span>
-                                    </li>
-                                    <li>
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                        <span>Up to 8 sections: services, pricing guide, reviews, FAQ, service areas and more</span>
-                                    </li>
-                                    <li>
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                        <span>Google-friendly setup so your business can be found</span>
-                                    </li>
-                                    <li>
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                        <span><strong>Hosting and domain setup for year 1 included</strong></span>
-                                    </li>
-                                    <li>
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                        <span>2 rounds of revisions</span>
-                                    </li>
-                                    <li>
-                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                        <span>Live in 10 business days from content approval</span>
-                                    </li>
-                                </ul>
+                        <ul class="plan-features">
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Custom design for your business and brand</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Mobile-first layout</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Tap-to-WhatsApp and tap-to-call buttons</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Quote request form</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Up to 8 sections: services, pricing guide, reviews, FAQ, service areas and more</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Google-friendly setup so your business can be found</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Hosting and domain setup for year 1 included</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>2 rounds of revisions</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Live in 7 business days from content approval</span>
+                            </li>
+                        </ul>
 
-                                <div class="not-included-box">
-                                    <strong>Not included:</strong> extra pages, online payments and ad management. We'll quote these separately if you need them.
-                                </div>
+                        <div class="not-included-box">
+                            <strong>Not included:</strong> extra pages, online payments and ad management.
+                        </div>
 
-                                <a href="<?php echo htmlspecialchars($waSpot); ?>" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size: 1rem; padding: 14px 28px;">
-                                    Claim One of the 5 Spots
-                                </a>
-                            </div>
+                        <div class="plan-cta">
+                            <a href="<?php echo htmlspecialchars($waLanding); ?>" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size: 1rem; padding: 14px 26px;">
+                                Get the Landing Page
+                            </a>
                         </div>
                     </div>
 
-                    <div class="col-span-4 highlight-cards-stack">
-                        <!-- Card 1: Guarantee / Risk Reversal -->
-                        <div class="highlight-card">
-                            <div class="highlight-card-header">
-                                <span class="highlight-badge">
-                                    <span class="highlight-badge-dot"></span>
-                                    GUARANTEE
-                                </span>
-                                <div class="highlight-card-icon">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                                        <polyline points="9 12 11 14 15 10"></polyline>
-                                    </svg>
-                                </div>
-                            </div>
-                            <div class="highlight-card-body">
-                                <h3 class="highlight-card-title">Risk Reversal</h3>
-                                <p class="highlight-card-callout">
-                                    Draft on WhatsApp first. Zero upfront risk.
-                                </p>
-                                <p class="highlight-card-desc">
-                                    We design your mockup before you commit or pay anything. If you don't like it, you walk away freely.
-                                </p>
-                            </div>
-                            <div class="highlight-card-tags">
-                                <span class="highlight-tag-pill">
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    S$0 Deposit First
-                                </span>
-                                <span class="highlight-tag-pill">Pay only if approved</span>
-                            </div>
+                    <!-- Business Website -->
+                    <div class="col-span-6 plan-card">
+                        <span class="plan-label">Best for growing businesses</span>
+                        <h3 class="plan-name">Business Website</h3>
+                        <div class="plan-price">S$600</div>
+                        <div class="plan-price-note">5 to 10 pages. One-time. No surprise add-ons.</div>
+
+                        <ul class="plan-features">
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Everything in the Landing Page plan</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>5 to 10 pages: Home, Services, About, Gallery, FAQ, Contact and more</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>A dedicated page for each main service, so customers and Google find the right one</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Service area pages</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Easy navigation across phone and desktop</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Hosting and domain setup for year 1 included</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>2 rounds of revisions</span>
+                            </li>
+                            <li>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                <span>Live in 14 business days from content approval</span>
+                            </li>
+                        </ul>
+
+                        <div class="not-included-box">
+                            <strong>Not included:</strong> online payments, booking systems and ad management.
                         </div>
 
-                        <!-- Card 2: Infrastructure / Year 1 Fully Covered -->
-                        <div class="highlight-card">
-                            <div class="highlight-card-header">
-                                <span class="highlight-badge">
-                                    <span class="highlight-badge-dot"></span>
-                                    YEAR 1 INCLUDED
-                                </span>
-                                <div class="highlight-card-icon">
-                                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                                        <rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect>
-                                        <rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect>
-                                        <line x1="6" y1="6" x2="6.01" y2="6"></line>
-                                        <line x1="6" y1="18" x2="6.01" y2="18"></line>
-                                    </svg>
-                                </div>
-                            </div>
-                            <div class="highlight-card-body">
-                                <h3 class="highlight-card-title">All-Inclusive Setup</h3>
-                                <p class="highlight-card-callout">
-                                    Zero tech headaches. Everything covered.
-                                </p>
-                                <p class="highlight-card-desc">
-                                    High-speed DNS, SSL certificate, cloud hosting setup, and mobile speed tuning included for Year 1.
-                                </p>
-                            </div>
-                            <div class="highlight-card-tags">
-                                <span class="highlight-tag-pill">
-                                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    Cloud Hosting
-                                </span>
-                                <span class="highlight-tag-pill">SSL & DNS Setup</span>
-                            </div>
+                        <div class="plan-cta">
+                            <a href="<?php echo htmlspecialchars($waBusiness); ?>" target="_blank" rel="noopener noreferrer" class="btn-primary" style="font-size: 1rem; padding: 14px 26px;">
+                                Get the Business Website
+                            </a>
                         </div>
                     </div>
                 </div>
+
+                <div class="plan-extras">
+                    <h3>Need a different number of pages?</h3>
+                    <ul>
+                        <li><strong>2 to 4 pages:</strong> add extra pages to the Landing Page at S$100 each, or choose the Business Website for 5 to 10 pages at S$600.</li>
+                        <li><strong>More than 10 pages:</strong> S$60 for each extra page.</li>
+                        <li><strong>Online payments, booking or ad management:</strong> quoted separately before we start.</li>
+                    </ul>
+                </div>
+
+                <p class="plan-note">
+                    Founding client pricing is for our first 5 clients. In return, we ask for an honest short review once you're happy with your website.
+                </p>
             </div>
         </section>
 
-        <!-- 5. Revamp & Care Section -->
-        <section id="services" class="section-gap">
-            <div class="container">
-                <div class="mono text-accent-red" style="margin-bottom: 0.5rem;">03 / EXTENDED SERVICES</div>
-                <h2 class="section-title">Already have a website? Or need one looked after?</h2>
-                <p style="margin-top: 0.75rem; margin-bottom: 2.5rem;">
-                    Two more ways we help Singapore home service businesses, whether you build with us or not.
-                </p>
-
-                <div class="grid-swiss-12">
-                    <!-- Card 1: Website Revamp -->
-                    <div class="col-span-12 service-card">
-                        <div>
-                            <div class="service-tag">Website Revamp</div>
-                            <h3 style="font-size: 1.65rem; margin-bottom: 0.65rem; line-height: 1.3;">Your business has grown. Your website should too.</h3>
-                            <div class="mono" style="font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 1.15rem;">
-                                From S$450 one-time
-                            </div>
-                            <p style="font-size: 1.05rem; line-height: 1.6; color: #4c5352; margin-bottom: 1.75rem;">
-                                We modernise your current site so it looks trustworthy, works on phones and makes it easy for customers to WhatsApp or call.
-                            </p>
-
-                            <div class="mono" style="font-size: 0.8125rem; color: #626a69; margin-bottom: 0.85rem; font-weight: 600; letter-spacing: 0.05em;">WHAT IS INCLUDED:</div>
-                            <ul class="feature-checklist" style="margin-bottom: 2rem; font-size: 1.05rem;">
-                                <li style="font-size: 1.05rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Review of your current website</span>
-                                </li>
-                                <li style="font-size: 1.05rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Modern design refresh</span>
-                                </li>
-                                <li style="font-size: 1.05rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Mobile fixes</span>
-                                </li>
-                                <li style="font-size: 1.05rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Clear WhatsApp and call buttons</span>
-                                </li>
-                                <li style="font-size: 1.05rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>Basic speed improvements</span>
-                                </li>
-                                <li style="font-size: 1.05rem;">
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                                    <span>2 rounds of revisions</span>
-                                </li>
-                            </ul>
-                        </div>
-                        <a href="<?php echo htmlspecialchars($waRevamp); ?>" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="font-size: 1rem; padding: 14px 26px;">
-                            Get a Free Website Review
-                        </a>
-                    </div>
-
-                    <!-- Card 2: Website Care -->
-                    <div class="col-span-12 service-card">
-                        <div>
-                            <div class="service-tag">Website Care</div>
-                            <h3 style="font-size: 1.65rem; margin-bottom: 0.65rem; line-height: 1.3;">Keep your website safe, fast and up to date.</h3>
-                            <div class="mono" style="font-size: 1.25rem; font-weight: 700; color: var(--primary); margin-bottom: 0.75rem;">
-                                From S$39 per month
-                            </div>
-                            <p style="font-size: 1.05rem; line-height: 1.6; color: #4c5352; margin-bottom: 1.25rem;">
-                                No contracts. Cancel anytime. Pick the level of support you need.
-                            </p>
-
-                            <div class="care-table-wrapper">
-                                <table class="care-table">
-                                    <thead>
-                                        <tr>
-                                            <th>Package</th>
-                                            <th>Price</th>
-                                            <th>Scope</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        <tr>
-                                            <td>Basic</td>
-                                            <td>S$39 / mo</td>
-                                            <td>Uptime and backup monitoring, basic security checks, technical support.</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Standard</td>
-                                            <td>S$99 / mo</td>
-                                            <td>Everything in Basic, plus software updates, speed monitoring and 1 hour of content updates.</td>
-                                        </tr>
-                                        <tr>
-                                            <td>Premium</td>
-                                            <td>S$189 / mo</td>
-                                            <td>Everything in Standard, plus 3 hours of updates, a monthly report and priority support.</td>
-                                        </tr>
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-                        <a href="<?php echo htmlspecialchars($waCare); ?>" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="font-size: 1rem; padding: 14px 26px;">
-                            Ask About Care Plans
-                        </a>
-                    </div>
-                </div>
-
-                <div class="services-note">
-                    Prices shown are starting prices. Hosting, domain renewals and third-party licences are quoted separately unless included in your proposal. We confirm the final price after reviewing your website.
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. Value Section -->
+        <!-- 5. Value Section -->
         <section class="section-gap">
             <div class="container">
-                <div class="mono text-accent-red" style="margin-bottom: 0.5rem;">04 / ROI & COMPARISON</div>
-                <h2 class="section-title">One new job can pay for the whole website.</h2>
+                <div class="mono text-accent-red" style="margin-bottom: 0.5rem;">03 / VALUE</div>
+                <h2 class="section-title">One new customer can pay for the whole website.</h2>
                 <p style="margin-top: 0.75rem; margin-bottom: 2rem;">
-                    If your average job is worth S$300, you need just 3 extra customers to cover it. For renovation and contracting, one job can cover it several times over.
+                    Think about what a single new job is worth to your business. For most home service businesses, a handful of extra enquiries is enough to cover the cost of a website that works for you every day.
                 </p>
 
                 <div class="comparison-table-wrapper">
                     <table class="comparison-table">
                         <thead>
                             <tr>
-                                <th>Criteria</th>
+                                <th>Compare</th>
                                 <th>DIY (Wix etc.)</th>
-                                <th>Typical agency</th>
-                                <th class="col-accent">DOPDEV</th>
+                                <th class="col-accent">Dopdev</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr>
-                                <td><strong>Cost</strong></td>
-                                <td>Your time</td>
-                                <td>S$1,500–5,000+</td>
-                                <td class="col-accent"><strong>S$690</strong></td>
+                                <td><strong>Who builds it</strong></td>
+                                <td>You, in your spare time</td>
+                                <td class="col-accent">We do</td>
                             </tr>
                             <tr>
-                                <td><strong>Ready in</strong></td>
-                                <td>Weeks (if you finish)</td>
-                                <td>4–8 weeks</td>
-                                <td class="col-accent"><strong>10 days</strong></td>
+                                <td><strong>Designed for enquiries</strong></td>
+                                <td>Depends on the template</td>
+                                <td class="col-accent">Yes, WhatsApp and call buttons up front</td>
                             </tr>
                             <tr>
-                                <td><strong>Built for enquiries</strong></td>
-                                <td>Depends on you</td>
-                                <td>Depends</td>
-                                <td class="col-accent"><strong>Yes</strong></td>
+                                <td><strong>See it before paying</strong></td>
+                                <td>Not applicable</td>
+                                <td class="col-accent">Yes, free mockup</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Price</strong></td>
+                                <td>Platform fees plus your time</td>
+                                <td class="col-accent"><strong>One fixed price</strong></td>
                             </tr>
                         </tbody>
                     </table>
@@ -1668,74 +1371,10 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
             </div>
         </section>
 
-        <!-- 7. Portfolio Section -->
-        <section id="portfolio" class="section-gap">
-            <div class="container">
-                <div class="mono text-accent-red" style="margin-bottom: 0.5rem;">05 / LIVE DEMOS</div>
-                <h2 class="section-title">See what yours could look like.</h2>
-                <p style="margin-top: 0.75rem; margin-bottom: 2.5rem;">
-                    Live demo pages for popular home service industries. Open them on your phone.
-                </p>
-
-                <div class="grid-swiss-12">
-                    <!-- Contractor -->
-                    <div class="col-span-4 portfolio-card">
-                        <div class="portfolio-thumb">
-                            <img src="/images/examples/contractor.png" alt="Contractor Demo">
-                        </div>
-                        <div class="portfolio-info">
-                            <div>
-                                <h3>Contractor</h3>
-                                <p>Showcase your projects and make it easy to request a quotation.</p>
-                            </div>
-                            <a href="https://landing.dopdev.com/contractor" target="_blank" rel="noopener noreferrer" class="portfolio-link">
-                                <span>View live demo</span>
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Cleaning Service -->
-                    <div class="col-span-4 portfolio-card">
-                        <div class="portfolio-thumb">
-                            <img src="/images/case-studies/lp/cleaning.png" alt="Cleaning Service Demo">
-                        </div>
-                        <div class="portfolio-info">
-                            <div>
-                                <h3>Cleaning Service</h3>
-                                <p>Build trust, present your packages and capture cleaning quote requests.</p>
-                            </div>
-                            <a href="https://landing.dopdev.com/cleaning" target="_blank" rel="noopener noreferrer" class="portfolio-link">
-                                <span>View live demo</span>
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Electrician -->
-                    <div class="col-span-4 portfolio-card">
-                        <div class="portfolio-thumb">
-                            <img src="/images/examples/electritian.png" alt="Electrician Demo">
-                        </div>
-                        <div class="portfolio-info">
-                            <div>
-                                <h3>Electrician</h3>
-                                <p>Look professional and make it simple to call or WhatsApp you.</p>
-                            </div>
-                            <a href="https://landing.dopdev.com/electrician" target="_blank" rel="noopener noreferrer" class="portfolio-link">
-                                <span>View live demo</span>
-                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 8. How it works -->
+        <!-- 6. How it works -->
         <section id="how-it-works" class="section-gap">
             <div class="container">
-                <div class="mono text-accent-red" style="margin-bottom: 0.5rem;">06 / WORKFLOW</div>
+                <div class="mono text-accent-red" style="margin-bottom: 0.5rem;">04 / WORKFLOW</div>
                 <h2 class="section-title">How it works</h2>
 
                 <div class="steps-container">
@@ -1753,36 +1392,113 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
 
                     <div class="step-card">
                         <div class="step-num">03</div>
-                        <h3>Approve & pay 50%.</h3>
-                        <p>Happy with it? We build the full page.</p>
+                        <h3>Approve and pay 50%.</h3>
+                        <p>Happy with it? We build the full website.</p>
                     </div>
 
                     <div class="step-card">
                         <div class="step-num">04</div>
                         <h3>Launch.</h3>
-                        <p>Pay the remaining 50% and go live in 10 days.</p>
+                        <p>Pay the remaining 50% and go live.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 9. Promise Section -->
-        <section class="section-gap" style="border-bottom: none;">
+        <!-- 7. Promise Section -->
+        <section class="section-gap">
             <div class="container">
                 <div class="promise-banner">
-                    <div class="mono" style="color: var(--primary); margin-bottom: 0.5rem;">ZERO FINANCIAL RISK</div>
+                    <div class="mono" style="color: var(--neutral); margin-bottom: 0.5rem;">OUR PROMISE</div>
                     <h2>Our promise</h2>
                     <p>
-                        You see the design before you pay. If you don't like the direction, you walk away and owe nothing.
+                        You pay nothing until you've seen and approved the design. If you don't like the direction, you walk away and owe nothing.
                     </p>
                 </div>
             </div>
         </section>
 
-        <!-- 10. FAQ Section -->
+        <!-- 8. After launch / existing website -->
+        <section id="services" class="section-gap">
+            <div class="container">
+                <div class="mono text-accent-red" style="margin-bottom: 0.5rem;">05 / AFTER LAUNCH</div>
+                <h2 class="section-title">After launch, or if you already have a website.</h2>
+                <p style="margin-top: 0.75rem; margin-bottom: 2.5rem;">
+                    Two more ways we can help.
+                </p>
+
+                <div class="grid-swiss-12">
+                    <!-- Website Care -->
+                    <div class="col-span-6 service-card">
+                        <div>
+                            <div class="service-tag">Website Care</div>
+                            <h3 style="font-size: 1.65rem; margin-bottom: 0.65rem; line-height: 1.3;">Keep your website safe, fast and up to date.</h3>
+                            <div class="service-price">From S$39 per month</div>
+                            <p class="service-desc">
+                                No contracts. Cancel anytime. Plans range from basic monitoring and backups to monthly content updates and priority support.
+                            </p>
+
+                            <ul class="service-checklist">
+                                <li>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    <span>Uptime and backup monitoring</span>
+                                </li>
+                                <li>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    <span>Security checks</span>
+                                </li>
+                                <li>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    <span>Technical support</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="<?php echo htmlspecialchars($waCare); ?>" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="font-size: 1rem; padding: 14px 26px;">
+                            Ask About Care Plans
+                        </a>
+                    </div>
+
+                    <!-- Website Revamp -->
+                    <div class="col-span-6 service-card">
+                        <div>
+                            <div class="service-tag">Website Revamp</div>
+                            <h3 style="font-size: 1.65rem; margin-bottom: 0.65rem; line-height: 1.3;">Your business has grown. Your website should too.</h3>
+                            <div class="service-price">From S$300 one-time</div>
+                            <p class="service-desc">
+                                We modernise your current site so it looks trustworthy, works on phones and makes it easy to WhatsApp or call. Final price confirmed after a free review.
+                            </p>
+
+                            <ul class="service-checklist">
+                                <li>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    <span>Review of your current website</span>
+                                </li>
+                                <li>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    <span>Modern design refresh</span>
+                                </li>
+                                <li>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                                    <span>Mobile fixes</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="<?php echo htmlspecialchars($waRevamp); ?>" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="font-size: 1rem; padding: 14px 26px;">
+                            Get a Free Website Review
+                        </a>
+                    </div>
+                </div>
+
+                <div class="services-note">
+                    Prices shown are starting prices. Hosting renewals, domain renewals and third-party licences are quoted separately unless included in your proposal.
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. FAQ Section -->
         <section id="faq" class="section-gap">
             <div class="container">
-                <div class="mono text-accent-red" style="margin-bottom: 0.5rem;">07 / TRANSPARENCY</div>
+                <div class="mono text-accent-red" style="margin-bottom: 0.5rem;">06 / TRANSPARENCY</div>
                 <h2 class="section-title">Questions</h2>
 
                 <div class="faq-list">
@@ -1792,7 +1508,17 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
                             <span class="faq-icon">+</span>
                         </button>
                         <div class="faq-answer">
-                            Hosting and domain setup for year 1 are included. After that, hosting is roughly S$90 per year. Anything outside the list above is quoted before we start.
+                            Hosting and domain setup for year 1 are included. After that, hosting is roughly S$90 per year. Anything outside the plan you choose is quoted before we start.
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button class="faq-button" type="button">
+                            <span>Which plan is right for me?</span>
+                            <span class="faq-icon">+</span>
+                        </button>
+                        <div class="faq-answer">
+                            If you mainly want customers to find you and contact you, the Landing Page is enough. If you offer several services and want a page for each, choose the Business Website. Not sure? Message us and we'll recommend one.
                         </div>
                     </div>
 
@@ -1822,7 +1548,7 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
                             <span class="faq-icon">+</span>
                         </button>
                         <div class="faq-answer">
-                            Yes. Website Care plans start from S$39 per month (see above), or we can quote one-off updates on request.
+                            Yes. Website Care plans start from S$39 per month, or we can quote one-off updates on request.
                         </div>
                     </div>
 
@@ -1832,19 +1558,19 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
                             <span class="faq-icon">+</span>
                         </button>
                         <div class="faq-answer">
-                            We set up the technical foundations, but no one can honestly guarantee rankings. For faster results, many businesses pair the page with a Google Business Profile or ads, and we can advise on that.
+                            We set up the technical foundations, but no one can honestly guarantee rankings. For faster results, many businesses pair their website with a Google Business Profile or ads, and we can advise on that.
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
-        <!-- 11. Final CTA Section -->
+        <!-- 10. Final CTA Section -->
         <section class="section-gap" style="border-bottom: none;">
             <div class="container">
                 <div class="cta-box">
-                    <div class="mono" style="color: var(--neutral);">APRIL COHORT · 5 CLIENT LIMIT</div>
-                    <h2>Only 5 spots at S$690 this month.</h2>
+                    <div class="mono" style="color: var(--neutral);">FOUNDING CLIENT PRICING · FIRST 5 CLIENTS</div>
+                    <h2>Founding client pricing for our first 5 clients.</h2>
                     <p>
                         Send us your business name and we'll show you a free mockup. No commitment.
                     </p>
@@ -1859,12 +1585,15 @@ $waCare = getWaLink("Hi Dopdev, I'd like to ask about your website care plans. M
         </section>
     </main>
 
-    <!-- 12. Footer -->
+    <!-- 11. Footer -->
     <footer class="footer">
         <div class="container footer-content">
             <div class="footer-line-1">
-                <span>DOPDEV · Web Design & Development Studio · dopdev.com</span>
+                <span>DOPDEV · Web Design &amp; Development Studio · dopdev.com</span>
                 <span>SINGAPORE TIME ZONE (UTC+8)</span>
+            </div>
+            <div class="footer-line-2">
+                Built by our team in Indonesia, working Singapore hours.
             </div>
             <div class="footer-line-2">
                 By messaging us, you consent to us using your details to respond to your enquiry (PDPA).
